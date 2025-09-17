@@ -1,0 +1,18 @@
+services:
+    db:
+        image: postgres:15
+        container_name: laravel_postgres
+        restart: always
+        env_file:
+            - .env
+        environment:
+            POSTGRES_DB: ${DB_DATABASE}
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+        ports:
+            - "${DB_PORT}:5432"
+        volumes:
+            - laravel_pgdata:/var/lib/postgresql/data
+
+volumes:
+    laravel_pgdata:
